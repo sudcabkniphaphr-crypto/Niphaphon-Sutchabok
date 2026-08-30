@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ติดต่อเรา | Phang Nga Travel</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Tahoma",sans-serif;
+    background:#f4fbff;
+    color:#333;
+}
+
+
+/* เมนู */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,80,120,0.95);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#7de3ff;
+}
+
+
+/* หน้าแรก */
+.hero{
+    height:65vh;
+
+    background:
+    linear-gradient(
+        rgba(0,50,80,0.5),
+        rgba(0,30,50,0.7)
+    ),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
+    center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+
+/* ส่วนเนื้อหา */
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:36px;
+    color:#006b8f;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+
+/* กล่องติดต่อ */
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    max-width:1000px;
+    margin:auto;
+}
+
+
+/* ข้อมูลติดต่อ */
+.contact-info{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-info h3{
+    color:#00799f;
+    font-size:27px;
+    margin-bottom:20px;
+}
+
+.contact-item{
+    margin:20px 0;
+    padding:15px;
+    background:#f4fbff;
+    border-radius:12px;
+}
+
+.contact-item strong{
+    display:block;
+    color:#006b8f;
+    margin-bottom:5px;
+}
+
+.contact-item p{
+    color:#666;
+}
+
+
+/* แบบฟอร์ม */
+.contact-form{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-form h3{
+    color:#00799f;
+    font-size:27px;
+    margin-bottom:20px;
+}
+
+.contact-form label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:7px;
+    font-weight:bold;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-family:"Tahoma",sans-serif;
+    font-size:15px;
+}
+
+.contact-form textarea{
+    height:130px;
+    resize:none;
+}
+
+.contact-form button{
+    margin-top:20px;
+    padding:13px 30px;
+    background:#00a8cc;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#007c99;
+    transform:scale(1.05);
+}
+
+
+/* จุดเด่น */
+.highlight{
+    background:linear-gradient(
+        135deg,
+        #006b8f,
+        #00a8cc
+    );
+
+    color:white;
+    text-align:center;
+}
+
+.highlight h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.highlight p{
+    font-size:18px;
+    line-height:1.8;
+    max-width:800px;
+    margin:auto;
+}
+
+
+/* Footer */
+footer{
+    background:#003b52;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+
+/* มือถือ */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero{
+        height:55vh;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- เมนู -->
+<nav>
+
+    <h2>🌴 Phang Nga Travel</h2>
+
+    <ul>
+
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="travel.html">สถานที่ท่องเที่ยว</a></li>
+        <li><a href="teepak.">ที่พัก</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+
+    </ul>
+
+</nav>
+
+
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+
+    <div>
+
+        <h1>ติดต่อเรา</h1>
+
+        <p>
+            สอบถามข้อมูลเกี่ยวกับการท่องเที่ยวพังงา
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ติดต่อเรา -->
+<section id="contact">
+
+    <div class="title">
+
+        <h2>📞 ติดต่อเรา</h2>
+
+        <p>
+            หากมีคำถามหรือข้อเสนอแนะ สามารถติดต่อเราได้
+        </p>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <!-- ข้อมูลติดต่อ -->
+        <div class="contact-info">
+
+            <h3>
+                📍 ข้อมูลติดต่อ
+            </h3>
+
+
+            <div class="contact-item">
+
+                <strong>
+                    📍 ที่อยู่
+                </strong>
+
+                <p>
+                    จังหวัดพังงา ประเทศไทย
+                </p>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>
+                    📱 โทรศัพท์
+                </strong>
+
+                <p>
+                    06X-XXX-XXXX
+                </p>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>
+                    📧 อีเมล
+                </strong>
+
+                <p>
+                    niphaphr@gmail.com
+                </p>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>
+                    🕐 เวลาทำการ
+                </strong>
+
+                <p>
+                    ทุกวัน 08:00 - 18:00 น.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- แบบฟอร์ม -->
+        <div class="contact-form">
+
+            <h3>
+                ✉️ ส่งข้อความถึงเรา
+            </h3>
+
+
+            <form>
+
+                <label>
+                    ชื่อ
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="กรุณากรอกชื่อ"
+                    required
+                >
+
+
+                <label>
+                    อีเมล
+                </label>
+
+                <input
+                    type="email"
+                    placeholder="กรุณากรอกอีเมล"
+                    required
+                >
+
+
+                <label>
+                    หัวข้อ
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="หัวข้อที่ต้องการติดต่อ"
+                    required
+                >
+
+
+                <label>
+                    ข้อความ
+                </label>
+
+                <textarea
+                    placeholder="กรุณาพิมพ์ข้อความ"
+                    required
+                ></textarea>
+
+
+                <button type="submit">
+                    ส่งข้อความ
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- จุดเด่น -->
+<section class="highlight">
+
+    <h2>
+        🌊 เที่ยวพังงาไปกับเรา
+    </h2>
+
+    <p>
+        เรารวบรวมข้อมูลสถานที่ท่องเที่ยว
+        ที่พัก และร้านอาหารในจังหวัดพังงา
+        เพื่อช่วยให้คุณวางแผนการเดินทาง
+        และสนุกกับการท่องเที่ยวได้ง่ายยิ่งขึ้น
+    </p>
+
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 Phang Nga Travel |
+        เว็บไซต์แนะนำการท่องเที่ยวจังหวัดพังงา
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

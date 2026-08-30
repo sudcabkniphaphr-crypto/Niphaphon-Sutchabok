@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ร้านอาหารพังงา | Phang Nga Restaurant</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Tahoma",sans-serif;
+    background:#fffaf2;
+    color:#333;
+}
+
+/* เมนู */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(120,65,20,0.95);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd27d;
+}
+
+
+/* หน้าแรก */
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(80,40,10,0.45),
+        rgba(50,25,5,0.65)
+    ),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
+    center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 28px;
+    background:#e58b20;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#bd6810;
+    transform:scale(1.05);
+}
+
+
+/* ส่วนเนื้อหา */
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:36px;
+    color:#a85b13;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+
+/* เกี่ยวกับร้านอาหาร */
+.about{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.about img{
+    width:50%;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.about-text{
+    flex:1;
+    line-height:1.8;
+}
+
+.about-text h3{
+    color:#b76816;
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+
+/* การ์ดร้านอาหาร */
+.restaurants{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,0.12);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:#a85b13;
+    margin-bottom:10px;
+}
+
+.card-content p{
+    line-height:1.6;
+    color:#666;
+    margin-bottom:15px;
+}
+
+
+/* จุดเด่น */
+.highlight{
+    background:linear-gradient(
+        135deg,
+        #9a4f0e,
+        #e58b20
+    );
+
+    color:white;
+    text-align:center;
+}
+
+.highlight h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.highlight p{
+    font-size:18px;
+    line-height:1.8;
+    max-width:800px;
+    margin:auto;
+}
+
+
+/* ติดต่อ */
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-box p{
+    margin:12px;
+    font-size:18px;
+}
+
+
+/* Footer */
+footer{
+    background:#4b2609;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+
+/* มือถือ */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about img{
+        width:100%;
+    }
+
+    .restaurants{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- เมนู -->
+<nav>
+
+    <h2>🍽️ Phang Nga Food</h2>
+
+    <ul>
+
+       <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="travel.html">สถานที่ท่องเที่ยว</a></li>
+        <li><a href="teepak.">ที่พัก</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+
+    <div>
+
+        <h1>ร้านอาหารพังงา</h1>
+
+        <p>
+            อิ่มอร่อยกับอาหารท้องถิ่น ซีฟู้ด และอาหารหลากหลายสไตล์
+        </p>
+
+        <a href="#restaurants" class="btn">
+            ดูร้านอาหาร
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- เกี่ยวกับร้านอาหาร -->
+<section id="about">
+
+    <div class="title">
+
+        <h2>🍜 อาหารพังงา</h2>
+
+        <p>
+            ลิ้มลองรสชาติอาหารท้องถิ่นและอาหารทะเลสด ๆ
+        </p>
+
+    </div>
+
+
+    <div class="about">
+
+        <img
+        src="d:\website5\images (9).jpg"
+        alt="ร้านอาหารพังงา">
+
+
+        <div class="about-text">
+
+            <h3>
+                อร่อยกับอาหารเมืองพังงา
+            </h3>
+
+            <p>
+                พังงามีร้านอาหารหลากหลายรูปแบบ
+                ทั้งอาหารใต้ อาหารทะเล อาหารไทย
+                ร้านอาหารพื้นเมือง และคาเฟ่
+            </p>
+
+            <p>
+                นักท่องเที่ยวสามารถเลือกชิมอาหาร
+                ได้ตามความชอบ พร้อมสัมผัสบรรยากาศ
+                และวัฒนธรรมของจังหวัดพังงา
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ร้านอาหาร -->
+<section id="restaurants">
+
+    <div class="title">
+
+        <h2>🍽️ ร้านอาหารแนะนำในพังงา</h2>
+
+        <p>
+            ร้านอาหารหลากหลายสไตล์ที่น่าสนใจ
+        </p>
+
+    </div>
+
+
+    <div class="restaurants">
+
+
+        <!-- ร้าน 1 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\มูเตเล-Mu-Te-Lay.jpg"
+            alt="มูเตเล-Mu-Te-Lay">
+
+            <div class="card-content">
+
+                <h3>
+                    มูเตเล-Mu-Te-Lay
+                </h3>
+
+                <p>
+                    ร้านอาหารใต้ที่เหมาะสำหรับผู้ที่
+                    ต้องการลิ้มลองอาหารพื้นเมือง
+                    และรสชาติแบบภาคใต้
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ร้าน 2 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images (1).jpg"
+            alt="krachang khao lak">
+
+            <div class="card-content">
+
+                <h3>
+                    krachang khao lak
+                </h3>
+
+                <p>
+                    ร้านอาหารทะเลที่เหมาะสำหรับ
+                    คนที่ชื่นชอบเมนูซีฟู้ดและอาหารไทย
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ร้าน 3 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images (2).jpg"
+            alt="เนินเขา วิวทะเล">
+
+            <div class="card-content">
+
+                <h3>
+                    เนินเขา วิวทะเล
+                </h3>
+
+                <p>
+                    ร้านอาหารไทยในพังงา
+                    เหมาะสำหรับรับประทานอาหาร
+                    กับครอบครัวและเพื่อน ๆ
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ร้าน 4 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images (3).jpg"
+            alt="กับข้าวเเม่">
+
+            <div class="card-content">
+
+                <h3>
+                    กับข้าวเเม่
+                </h3>
+
+                <p>
+                    ร้านอาหารที่มีเมนูหลากหลาย
+                    เหมาะสำหรับนักท่องเที่ยว
+                    ที่ต้องการลองอาหารในพื้นที่
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ร้าน 5 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images (4).jpg"
+            alt="คู่หู่พังงา">
+
+            <div class="card-content">
+
+                <h3>
+                    คู่หู่พังงา
+                </h3>
+
+                <p>
+                    ร้านอาหารบรรยากาศดีในเขาหลัก
+                    มีอาหารหลากหลายให้เลือก
+                    เหมาะสำหรับมื้ออาหารกับครอบครัว
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ร้าน 6 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images (5).jpg"
+            alt="ร้านสามช่องซีฟูด">
+
+            <div class="card-content">
+
+                <h3>
+                   ร้านสามช่องซีฟูด
+                </h3>
+
+                <p>
+                    ร้านอาหารไทยที่มีเมนูอาหารไทย
+                    เหมาะสำหรับนักท่องเที่ยว
+                    ที่อยากสัมผัสรสชาติอาหารไทย
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- จุดเด่น -->
+<section class="highlight">
+
+    <h2>
+        ✨ อาหารที่ไม่ควรพลาด
+    </h2>
+
+    <p>
+        เมื่อมาเที่ยวพังงา สามารถลองอาหารทะเลสด ๆ
+        อาหารใต้รสจัด หมี่ฮกเกี้ยน และอาหารพื้นเมือง
+        ซึ่งเป็นส่วนหนึ่งของวัฒนธรรมอาหารในพื้นที่
+    </p>
+
+</section>
+
+
+
+<!-- ติดต่อ -->
+<section id="contact" class="contact">
+
+    <div class="title">
+
+        <h2>
+            📞 ติดต่อ
+        </h2>
+
+        <p>
+            สอบถามข้อมูลเกี่ยวกับร้านอาหาร
+        </p>
+
+    </div>
+
+
+    <div class="contact-box">
+
+        <p>
+            📍 จังหวัดพังงา ประเทศไทย
+        </p>
+
+        <p>
+            🍽️ Phang Nga Food
+        </p>
+
+        <p>
+            📧 niphaphr@gmail.com
+        </p>
+
+        <p>
+            📱 06X-XXX-XXXX
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 Phang Nga Food |
+        เว็บไซต์แนะนำร้านอาหารจังหวัดพังงา
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

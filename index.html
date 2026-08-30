@@ -1,0 +1,414 @@
+mp:<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เที่ยวพังงา | Phang Nga Travel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Tahoma, Arial, sans-serif;
+    background:#f5f7fa;
+    color:#222;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(0,0,0,0.75);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ffd166;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80")
+    center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#ffb703;
+    color:#111;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ffd166;
+}
+
+/* ===== SECTION ===== */
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+/* ===== CARDS ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.6;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    background:#102a43;
+    color:white;
+    text-align:center;
+}
+
+.contact p{
+    margin:10px 0;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#071a2b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+    nav{
+        padding:12px 5%;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        gap:12px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav ul li a{
+        font-size:14px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🌴 PHANG NGA</div>
+
+    <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="travel.html">สถานที่ท่องเที่ยว</a></li>
+        <li><a href="teepak.html">ที่พัก</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+    </ul>
+</nav>
+
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>เที่ยวพังงา</h1>
+
+        <p>
+            ทะเลสวย ธรรมชาติสุดอลังการ
+            และของกินอร่อย ๆ รอให้คุณมาสัมผัส
+        </p>
+
+        <a href="#places" class="btn">
+            เริ่มเที่ยวกันเลย
+        </a>
+    </div>
+</section>
+
+
+<!-- PLACES -->
+<section id="places">
+
+    <div class="title">
+        <h2>🏝️ สถานที่ท่องเที่ยว</h2>
+        <p>รวมสถานที่น่าเที่ยวในจังหวัดพังงา</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="d:\website5\images (6).jpg">
+
+            <div class="card-content">
+                <h3>อ่าวพังงา</h3>
+                <p>
+                    ชมภูเขาหินปูนกลางทะเล
+                    วิวธรรมชาติสวย ๆ เหมาะกับการพักผ่อน
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\istockphoto-2082357576-612x612.jpg">
+
+            <div class="card-content">
+                <h3>เสม็ดนางชี</h3>
+                <p>
+                    จุดชมวิวชื่อดังของพังงา
+                    เหมาะสำหรับชมพระอาทิตย์ขึ้นและวิวอ่าวพังงา
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\images (7).jpg">
+
+            <div class="card-content">
+                <h3>เกาะยาว</h3>
+                <p>
+                    สัมผัสบรรยากาศทะเลแบบสบาย ๆ
+                    เหมาะกับคนที่อยากพักจากความวุ่นวาย
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOTELS -->
+<section id="hotels">
+
+    <div class="title">
+        <h2>🏨 ที่พัก</h2>
+        <p>เลือกที่พักให้เหมาะกับสไตล์การเที่ยวของคุณ</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="d:\website5\b74a99d8a23cf69725b8b96f45b6873a5faaee7e.jpg">
+
+            <div class="card-content">
+                <h3>รีสอร์ตติดทะเล</h3>
+                <p>
+                    พักผ่อนใกล้ทะเล
+                    บรรยากาศดี เหมาะกับการมาพักเป็นครอบครัว
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\images.jpg">
+
+            <div class="card-content">
+                <h3>โรงแรมในเมือง</h3>
+                <p>
+                    เดินทางสะดวก
+                    เหมาะกับนักท่องเที่ยวและคนที่มาติดต่อธุรกิจ
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\121683402.jpg">
+
+            <div class="card-content">
+                <h3>ที่พักบรรยากาศธรรมชาติ</h3>
+                <p>
+                    สำหรับคนที่อยากพักแบบสงบ ๆ
+                    และใกล้ชิดกับธรรมชาติ
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOD -->
+<section id="food">
+
+    <div class="title">
+        <h2>🍜 อาหารพังงา</h2>
+        <p>มาเที่ยวทั้งที ต้องลองของอร่อยในท้องถิ่น</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="d:\website5\food10.jpg">
+
+            <div class="card-content">
+                <h3>อาหารใต้</h3>
+                <p>
+                    รสชาติจัดจ้าน เครื่องแกงเข้มข้น
+                    ใครชอบอาหารรสจัดต้องลอง
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\images (8).jpg">
+
+            <div class="card-content">
+                <h3>อาหารทะเล</h3>
+                <p>
+                    สดจากทะเล ทั้งกุ้ง ปู ปลา
+                    เหมาะกับการมากินกันหลาย ๆ คน
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <img src="d:\website5\dFQROr7oWzulq5Fa5LBaLIXCURC2bHyTlP6v2dnTNjxa6M9XNe5Ee1183dOq26zI50o.jpg">
+
+            <div class="card-content">
+                <h3>ของกินท้องถิ่น</h3>
+                <p>
+                    ลองชิมเมนูท้องถิ่นและของกินขึ้นชื่อ
+                    ที่หาได้ในจังหวัดพังงา
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="title">
+        <h2>📞 ติดต่อเรา</h2>
+        <p style="color:white;">
+            มีคำถามเกี่ยวกับการเที่ยวพังงา ติดต่อเราได้เลย
+        </p>
+    </div>
+
+    <p>📧 Email:niphaphr@gmail.com</p>
+    <p>📱 โทร: 06X-XXX-XXXX</p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Phang Nga Travel | เว็บไซต์แนะนำการท่องเที่ยวจังหวัดพังงา
+</footer>
+

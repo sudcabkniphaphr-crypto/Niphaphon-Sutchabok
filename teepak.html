@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>สถานที่พักพังงา | Phang Nga Hotel</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Tahoma",sans-serif;
+    background:#f4fbff;
+    color:#333;
+}
+
+/* เมนู */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,80,120,0.95);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#7de3ff;
+}
+
+
+/* หน้าแรก */
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,50,80,0.45),
+        rgba(0,30,50,0.65)
+    ),
+    url("https://images.unsplash.com/photo-1564501049412-61c2a3083791")
+    center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 28px;
+    background:#00a8cc;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#007c99;
+    transform:scale(1.05);
+}
+
+
+/* ส่วนเนื้อหา */
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:36px;
+    color:#006b8f;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#666;
+}
+
+
+/* เกี่ยวกับที่พัก */
+.about{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.about img{
+    width:50%;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.about-text{
+    flex:1;
+    line-height:1.8;
+}
+
+.about-text h3{
+    color:#0085ad;
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+
+/* การ์ดที่พัก */
+.places{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,0.12);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:#00799f;
+    margin-bottom:10px;
+}
+
+.card-content p{
+    line-height:1.6;
+    color:#666;
+    margin-bottom:15px;
+}
+
+
+/* จุดเด่น */
+.highlight{
+    background:linear-gradient(
+        135deg,
+        #006b8f,
+        #00a8cc
+    );
+
+    color:white;
+    text-align:center;
+}
+
+.highlight h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.highlight p{
+    font-size:18px;
+    line-height:1.8;
+    max-width:800px;
+    margin:auto;
+}
+
+
+/* ติดต่อ */
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-box p{
+    margin:12px;
+    font-size:18px;
+}
+
+
+/* Footer */
+footer{
+    background:#003b52;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+
+/* มือถือ */
+@media(max-width:768px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about img{
+        width:100%;
+    }
+
+    .places{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- เมนู -->
+<nav>
+
+    <h2>🏨 Phang Nga Hotel</h2>
+
+    <ul>
+
+       <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="travel.html">สถานที่ท่องเที่ยว</a></li>
+        <li><a href="teepak.">ที่พัก</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+        
+
+    </ul>
+
+</nav>
+
+
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+
+    <div>
+
+        <h1>ที่พักพังงา</h1>
+
+        <p>
+            ค้นหาที่พักสวย ๆ สำหรับการพักผ่อนในจังหวัดพังงา
+        </p>
+
+        <a href="#hotels" class="btn">
+            ดูที่พัก
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- เกี่ยวกับที่พัก -->
+<section id="about">
+
+    <div class="title">
+
+        <h2>🏨 ที่พักในจังหวัดพังงา</h2>
+
+        <p>
+            พักผ่อนท่ามกลางธรรมชาติและบรรยากาศที่สวยงาม
+        </p>
+
+    </div>
+
+
+    <div class="about">
+
+        <img
+        src="d:\website5\b74a99d8a23cf69725b8b96f45b6873a5faaee7e.jpg"
+        alt="โรงแรมพังงา">
+
+
+        <div class="about-text">
+
+            <h3>
+                พักผ่อนอย่างสบายในพังงา
+            </h3>
+
+            <p>
+                จังหวัดพังงามีที่พักหลากหลายรูปแบบ
+                ตั้งแต่โรงแรม รีสอร์ตริมทะเล
+                ที่พักใกล้ธรรมชาติ ไปจนถึงวิลล่าส่วนตัว
+            </p>
+
+            <p>
+                นักท่องเที่ยวสามารถเลือกที่พัก
+                ให้เหมาะกับงบประมาณและรูปแบบ
+                การเดินทางของตนเองได้
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ที่พัก -->
+<section id="hotels">
+
+    <div class="title">
+
+        <h2>🏨 ที่พักแนะนำในพังงา</h2>
+
+        <p>
+            เลือกที่พักที่เหมาะกับการเดินทางของคุณ
+        </p>
+
+    </div>
+
+
+    <div class="places">
+
+
+        <!-- ที่พัก 1 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\images.jpg"
+            alt="เขาหลัก">
+
+            <div class="card-content">
+
+                <h3>
+                    eden beach khao lak resort & spa
+                </h3>
+
+                <p>
+                    ที่พักบรรยากาศดีในพื้นที่เขาหลัก
+                    เหมาะสำหรับผู้ที่ต้องการพักผ่อน
+                    ใกล้ทะเลและสถานที่ท่องเที่ยว
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ที่พัก 2 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\121683402.jpg"
+            alt="รีสอร์ตริมทะเล">
+
+            <div class="card-content">
+
+                <h3>
+                    ไลท์เขาหลักรีสอร์ท
+                </h3>
+
+                <p>
+                    รีสอร์ตสำหรับผู้ที่ชื่นชอบ
+                    บรรยากาศทะเล สามารถพักผ่อน
+                    และชมวิวทะเลได้อย่างเต็มที่
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ที่พัก 3 -->
+        <div class="card">
+
+            <img
+            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d"
+            alt="รีสอร์ตเกาะยาว">
+
+            <div class="card-content">
+
+                <h3>
+                    รีสอร์ตเกาะยาว
+                </h3>
+
+                <p>
+                    ที่พักบนเกาะยาวสำหรับผู้ที่ต้องการ
+                    ความเงียบสงบและสัมผัสธรรมชาติ
+                    ของทะเลพังงา
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ที่พัก 4 -->
+        <div class="card">
+
+            <img
+            src="https://images.unsplash.com/photo-1540541338287-41700207dee6"
+            alt="รีสอร์ตธรรมชาติ">
+
+            <div class="card-content">
+
+                <h3>
+                    รีสอร์ตธรรมชาติ
+                </h3>
+
+                <p>
+                    ที่พักท่ามกลางธรรมชาติ
+                    เหมาะสำหรับคนที่ต้องการพักผ่อน
+                    และหลีกหนีความวุ่นวาย
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ที่พัก 5 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\637886143.jpg"
+            alt="โรงแรมในเมือง">
+
+            <div class="card-content">
+
+                <h3>
+                    kokotel khao lak montana
+                </h3>
+
+                <p>
+                    เหมาะสำหรับผู้ที่ต้องการเดินทาง
+                    เข้าเมืองและเดินทางไปยังสถานที่
+                    ต่าง ๆ ได้สะดวก
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ที่พัก 6 -->
+        <div class="card">
+
+            <img
+            src="d:\website5\DSC_2778-1-585x390.jpg"
+            alt="วิลล่าพังงา">
+
+            <div class="card-content">
+
+                <h3>
+                    Rich Pool Villa
+                </h3>
+
+                <p>
+                    ที่พักแบบวิลล่าสำหรับผู้ที่ต้องการ
+                    ความเป็นส่วนตัวและบรรยากาศ
+                    ที่เหมาะสำหรับการพักผ่อน
+                </p>
+
+                <a href="#contact" class="btn">
+                    ดูรายละเอียด
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- จุดเด่น -->
+<section class="highlight">
+
+    <h2>
+        ✨ ทำไมต้องเลือกที่พักในพังงา?
+    </h2>
+
+    <p>
+        พังงามีที่พักให้เลือกหลากหลายรูปแบบ
+        ทั้งโรงแรม รีสอร์ตริมทะเล
+        ที่พักบนเกาะ และวิลล่าส่วนตัว
+        นักท่องเที่ยวสามารถเลือกที่พัก
+        ให้เหมาะกับงบประมาณและสไตล์การเดินทาง
+        พร้อมสัมผัสธรรมชาติที่สวยงามของจังหวัดพังงา
+    </p>
+
+</section>
+
+
+
+<!-- ติดต่อ -->
+<section id="contact" class="contact">
+
+    <div class="title">
+
+        <h2>
+            📞 ติดต่อ
+        </h2>
+
+        <p>
+            สอบถามข้อมูลเกี่ยวกับที่พัก
+        </p>
+
+    </div>
+
+
+    <div class="contact-box">
+
+        <p>
+            📍 จังหวัดพังงา ประเทศไทย
+        </p>
+
+        <p>
+            🏨 Phang Nga Hotel
+        </p>
+
+        <p>
+            📧 niphaphr@gmail.com
+        </p>
+
+        <p>
+            📱 06X-XXX-XXXX
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 Phang Nga Hotel |
+        เว็บไซต์แนะนำที่พักจังหวัดพังงา
+    </p>
+
+</footer>
+
+
+</body>
+</html>
